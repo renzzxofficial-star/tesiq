@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Test IQ Gampang | 50 Soal Acak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #0a0f1f 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #22c55e, #eab308);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .question-header {
+            padding: 1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .question-number {
+            font-size: 0.7rem;
+            color: #22c55e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.7rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .option.selected {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: #22c55e;
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 20px;
+            border: 2px solid #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option.selected .option-radio {
+            border-color: #22c55e;
+            background: #22c55e;
+        }
+
+        .option.selected .option-radio::after {
+            content: "✓";
+            font-size: 12px;
+            color: white;
+        }
+
+        .option-text {
+            color: #e2e8f0;
+            font-size: 0.85rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .nav-btn.primary:hover {
+            transform: scale(0.98);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            height: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #22c55e, #eab308);
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .restart-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            color: #94a3b8;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .restart-btn:hover {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 400px;
+            width: 90%;
+            background: #1e293b;
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #22c55e;
+        }
+
+        .modal-content i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .iq-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #22c55e;
+        }
+
+        .iq-category {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .modal-btn {
+            background: #22c55e;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #5b6e8c;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-brain"></i> Test IQ Gampang</h1>
+        <p>50 soal mudah • urutan soal acak setiap test</p>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="nav-buttons" id="navButtons">
+        <button class="nav-btn" id="prevBtn" disabled>◀ Sebelumnya</button>
+        <button class="nav-btn primary" id="nextBtn">Selanjutnya ▶</button>
+    </div>
+
+    <div style="display: flex; justify-content: center;">
+        <button class="restart-btn" id="restartBtn"><i class="fas fa-random"></i> Acak & Mulai Lagi</button>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-clock"></i> 50 soal gampang • hasil untuk hiburan
+    </div>
+</div>
+
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-chart-line" style="color: #22c55e;"></i>
+        <div class="iq-score" id="iqScore">0</div>
+        <div class="iq-category" id="iqCategory">-</div>
+        <p id="iqDesc" style="color: #94a3b8; margin-top: 0.5rem; font-size: 0.85rem;"></p>
+        <button class="modal-btn" id="modalRestartBtn">
+            <i class="fas fa-redo-alt"></i> Test Lagi
+        </button>
+    </div>
+</div>
+
+<script>
+    // ========== 50 SOAL GAMPANG ==========
+    const bankSoal = [
+        { text: "1 + 1 = ?", options: ["1", "2", "3", "4"], correct: 1 },
+        { text: "Warna rumput adalah?", options: ["Merah", "Biru", "Hijau", "Kuning"], correct: 2 },
+        { text: "Hewan yang bisa terbang adalah?", options: ["Kucing", "Anjing", "Burung", "Ikan"], correct: 2 },
+        { text: "Lawan kata dari 'tinggi' adalah?", options: ["Panjang", "Pendek", "Lebar", "Dalam"], correct: 1 },
+        { text: "Berapa jumlah kaki kucing?", options: ["2", "3", "4", "5"], correct: 2 },
+        { text: "Air laut rasanya?", options: ["Manis", "Asin", "Pahit", "Asam"], correct: 1 },
+        { text: "Bulan terang di waktu?", options: ["Pagi", "Siang", "Sore", "Malam"], correct: 3 },
+        { text: "Huruf pertama dari kata 'Apel' adalah?", options: ["B", "C", "A", "D"], correct: 2 },
+        { text: "Berapa hasil 5 x 5?", options: ["20", "25", "30", "35"], correct: 1 },
+        { text: "Warna merah + kuning =?", options: ["Hijau", "Ungu", "Jingga", "Biru"], correct: 2 },
+        { text: "Hewan yang suka memakan bambu adalah?", options: ["Gajah", "Harimau", "Panda", "Jerapah"], correct: 2 },
+        { text: "Alat untuk menulis adalah?", options: ["Piring", "Pensil", "Sendok", "Gelas"], correct: 1 },
+        { text: "Berapa jumlah hari dalam seminggu?", options: ["5", "6", "7", "8"], correct: 2 },
+        { text: "Matahari terbit dari arah?", options: ["Barat", "Timur", "Utara", "Selatan"], correct: 1 },
+        { text: "Buah yang berwarna kuning adalah?", options: ["Apel", "Jeruk", "Anggur", "Semangka"], correct: 1 },
+        { text: "Kendaraan yang berjalan di rel adalah?", options: ["Mobil", "Kereta", "Pesawat", "Kapal"], correct: 1 },
+        { text: "Berapa hasil 10 - 7?", options: ["2", "3", "4", "5"], correct: 1 },
+        { text: "Binatang yang suka berdiri di satu kaki adalah?", options: ["Ayam", "Bebek", "Bangau", "Elang"], correct: 2 },
+        { text: "Minuman yang terbuat dari susu fermentasi adalah?", options: ["Teh", "Kopi", "Yogurt", "Jus"], correct: 2 },
+        { text: "Alat musik yang dipetik adalah?", options: ["Gitar", "Drum", "Piano", "Terompet"], correct: 0 },
+        { text: "Berapa hasil 12 ÷ 3?", options: ["2", "3", "4", "5"], correct: 2 },
+        { text: "Hewan tercepat di darat adalah?", options: ["Kuda", "Singa", "Cheetah", "Macan"], correct: 2 },
+        { text: "Warna bendera Indonesia adalah?", options: ["Merah Putih", "Merah Biru", "Putih Hitam", "Kuning Merah"], correct: 0 },
+        { text: "Ibukota Indonesia adalah?", options: ["Surabaya", "Bandung", "Jakarta", "Medan"], correct: 2 },
+        { text: "Berapa jumlah sisi pada segitiga?", options: ["2", "3", "4", "5"], correct: 1 },
+        { text: "Hewan yang menghasilkan susu adalah?", options: ["Ayam", "Sapi", "Ikan", "Burung"], correct: 1 },
+        { text: "Lagu kebangsaan Indonesia adalah?", options: ["Indonesia Raya", "Rayuan Pulau Kelapa", "Garuda Pancasila", "Halo-Halo Bandung"], correct: 0 },
+        { text: "Berapa hasil 7 x 0?", options: ["0", "7", "1", "14"], correct: 0 },
+        { text: "Air membeku pada suhu?", options: ["0°C", "100°C", "50°C", "-10°C"], correct: 0 },
+        { text: "Hewan yang memiliki belalai adalah?", options: ["Badak", "Kuda nil", "Gajah", "Jerapah"], correct: 2 },
+        { text: "Alat untuk melihat bintang adalah?", options: ["Mikroskop", "Teleskop", "Kacamata", "Lup"], correct: 1 },
+        { text: "Berapa hasil 9 + 8?", options: ["15", "16", "17", "18"], correct: 2 },
+        { text: "Buah yang durinya banyak adalah?", options: ["Mangga", "Durian", "Rambutan", "Salak"], correct: 1 },
+        { text: "Hari kemerdekaan Indonesia tanggal?", options: ["17 Agustus", "20 Mei", "21 April", "10 November"], correct: 0 },
+        { text: "Cerita fiksi yang panjang disebut?", options: ["Komik", "Novel", "Majalah", "Koran"], correct: 1 },
+        { text: "Berapa menit dalam 1 jam?", options: ["30", "45", "60", "90"], correct: 2 },
+        { text: "Hewan yang punya punuk adalah?", options: ["Kuda", "Unta", "Zebra", "Sapi"], correct: 1 },
+        { text: "Warna langit cerah adalah?", options: ["Abu-abu", "Merah", "Biru", "Hitam"], correct: 2 },
+        { text: "Napas manusia menggunakan organ?", options: ["Jantung", "Paru-paru", "Lambung", "Ginjal"], correct: 1 },
+        { text: "Berapa hasil 6 + 4?", options: ["8", "9", "10", "11"], correct: 2 },
+        { text: "Serangga yang menghasilkan madu adalah?", options: ["Semut", "Lebah", "Kupu-kupu", "Kumbang"], correct: 1 },
+        { text: "Jumlah cita-cita Pancasila adalah?", options: ["3", "4", "5", "6"], correct: 2 },
+        { text: "Planet terdekat dengan matahari adalah?", options: ["Venus", "Mars", "Merkurius", "Bumi"], correct: 2 },
+        { text: "Berapa hasil 15 - 9?", options: ["4", "5", "6", "7"], correct: 2 },
+        { text: "Hewan yang suka memakan wortel adalah?", options: ["Kucing", "Kelinci", "Anjing", "Tikus"], correct: 1 },
+        { text: "Alat untuk memotong kertas adalah?", options: ["Pisau", "Gunting", "Gergaji", "Cutter"], correct: 1 },
+        { text: "Binatang yang memiliki cangkang adalah?", options: ["Siput", "Cacing", "Ular", "Kadal"], correct: 0 },
+        { text: "Berapa hasil 4 x 3?", options: ["10", "11", "12", "13"], correct: 2 },
+        { text: "Negara terluas di dunia adalah?", options: ["China", "Amerika", "Rusia", "Kanada"], correct: 2 },
+        { text: "Lambang sila pertama Pancasila adalah?", options: ["Bintang", "Rantai", "Padi", "Kepala Banteng"], correct: 0 }
+    ];
+
+    let soalAcak = []; // soal yang sudah diacak
+    let userAnswers = [];
+    let currentIndex = 0;
+
+    // Fungsi acak array (Fisher-Yates)
+    function shuffleArray(arr) {
+        let shuffled = [...arr];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+
+    // Inisialisasi / reset quiz
+    function initQuiz() {
+        soalAcak = shuffleArray(bankSoal);
+        userAnswers = new Array(soalAcak.length).fill(-1);
+        currentIndex = 0;
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = soalAcak[currentIndex];
+        const isAnswered = userAnswers[currentIndex] !== -1;
+        
+        let html = `
+            <div class="quiz-card">
+                <div class="question-header">
+                    <div class="question-number">Soal ${currentIndex + 1} / ${soalAcak.length}</div>
+                    <div class="question-text">${q.text}</div>
+                </div>
+                <div class="options">
+        `;
+        
+        q.options.forEach((opt, idx) => {
+            const isSelected = userAnswers[currentIndex] === idx;
+            html += `
+                <div class="option ${isSelected ? 'selected' : ''}" data-opt-index="${idx}">
+                    <div class="option-radio"></div>
+                    <div class="option-text">${String.fromCharCode(65+idx)}. ${opt}</div>
+                </div>
+            `;
+        });
+        
+        html += `</div></div>`;
+        document.getElementById('quizContainer').innerHTML = html;
+        
+        // event listener option
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const optIndex = parseInt(opt.getAttribute('data-opt-index'));
+                userAnswers[currentIndex] = optIndex;
+                renderQuestion();
+            });
+        });
+        
+        // update progress bar
+        const answeredCount = userAnswers.filter(a => a !== -1).length;
+        const progressPercent = (answeredCount / soalAcak.length) * 100;
+        document.getElementById('progressFill').style.width = `${progressPercent}%`;
+        
+        // update tombol
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        
+        const nextBtn = document.getElementById('nextBtn');
+        if (currentIndex === soalAcak.length - 1) {
+            const allAnswered = userAnswers.every(a => a !== -1);
+            nextBtn.innerHTML = allAnswered ? "✨ Lihat Hasil ✨" : "Selesai ▶";
+        } else {
+            nextBtn.innerHTML = "Selanjutnya ▶";
+        }
+    }
+    
+    function nextQuestion() {
+        if (currentIndex < soalAcak.length - 1) {
+            currentIndex++;
+            renderQuestion();
+        } else {
+            const allAnswered = userAnswers.every(a => a !== -1);
+            if (allAnswered) {
+                calculateScore();
+            } else {
+                alert(`⚠️ Masih ada ${soalAcak.filter((_, i) => userAnswers[i] === -1).length} soal yang belum dijawab! ⚠️`);
+            }
+        }
+    }
+    
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderQuestion();
+        }
+    }
+    
+    function calculateScore() {
+        let correct = 0;
+        for (let i = 0; i < soalAcak.length; i++) {
+            if (userAnswers[i] === soalAcak[i].correct) {
+                correct++;
+            }
+        }
+        
+        // Konversi ke skala IQ (simulasi)
+        let iqScore = 85 + Math.floor((correct / soalAcak.length) * 40);
+        if (iqScore > 145) iqScore = 145;
+        if (iqScore < 70) iqScore = 70;
+        
+        let category = "";
+        let desc = "";
+        
+        if (iqScore >= 130) {
+            category = "🧠 Jenius (Genius)";
+            desc = "Wah mantap! Kamu super cerdas!";
+        } else if (iqScore >= 115) {
+            category = "⭐ Pintar (Above Average)";
+            desc = "Kamu cerdas, terus belajar ya!";
+        } else if (iqScore >= 85) {
+            category = "📚 Normal (Average)";
+            desc = "Kamu normal seperti kebanyakan orang. Semangat!";
+        } else if (iqScore >= 70) {
+            category = "🌱 Perlu Belajar Lebih";
+            desc = "Terus asah kemampuanmu, pasti bisa!";
+        } else {
+            category = "💪 Semangat Terus!";
+            desc = "Jangan menyerah, setiap orang punya kelebihan!";
+        }
+        
+        document.getElementById('iqScore').innerHTML = iqScore;
+        document.getElementById('iqCategory').innerHTML = category;
+        document.getElementById('iqDesc').innerHTML = `${desc}<br><br>✅ Benar: ${correct} / ${soalAcak.length}`;
+        
+        document.getElementById('resultModal').classList.add('active');
+    }
+    
+    function restartQuiz() {
+        initQuiz();
+        document.getElementById('resultModal').classList.remove('active');
+    }
+    
+    // Event listeners
+    document.getElementById('prevBtn').addEventListener('click', prevQuestion);
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+    document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+    document.getElementById('modalRestartBtn').addEventListener('click', restartQuiz);
+    
+    // Mulai
+    initQuiz();
+</script>
+</body>
+</html>
